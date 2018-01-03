@@ -314,7 +314,7 @@ $bucketing_id = 'custom bucketing string used to calculate variants';
 
 $feature = new Feature( $config_array );
 echo $feature->isEnabledBucketingBy( 'feature_name', $bucketing_id ); // boolean
-
+```
 The `Feature::isEnabledBucketingBy` function checks weather a `feature_name` is
 enabled using a custom `$bucketing_id` string instead of the bucketing id the
 library uses for you. Please refer to the bucketing document to learn more about
