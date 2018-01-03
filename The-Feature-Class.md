@@ -235,7 +235,7 @@ $source_string = 'twitter';
 
 $feature = new Feature( $config_array );
 $feature->changeSource( $source_string );
-
+```
 The `Feature::changeSource` function allows you to replace the
 `$config_array['source']` string, used to calculate variants, at runtime without
 having to reconstruct the Feature Class. Please refer to the Url document to
