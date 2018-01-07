@@ -369,7 +369,7 @@ echo $feature->variantFor( 'bar', $user_array ); // 'on'
 The `Feature::variantFor` function returns the enabled variant string of a given
 `feature_name` to a different `$user_array` that is not the one registered with
 `$config_array['user']`. If none are enabled, an empty string is returned. Please
-refer to the [user document]](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayuser) to learn more about the `$user_array` and how to
+refer to the [user document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayuser) to learn more about the `$user_array` and how to
 construct it.
 
 
@@ -386,7 +386,7 @@ echo $feature->variantBucketingBy( 'feature_name', $bucketing_id ); // 'variant'
 The `Feature::variantBucketingBy` function returns the enabled variant string of a
 given `feature_name` using a custom `$bucketing_id` string instead of the bucketing
 id the library uses for you. If none are enabled, an empty string is returned.
-Please refer to the [bucketing document]](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeaturesfeature_namebucketing) to learn more about the `$bucketing_id`
+Please refer to the [bucketing document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeaturesfeature_namebucketing) to learn more about the `$bucketing_id`
 string.
 
 
@@ -410,5 +410,5 @@ echo $feature->description( 'test' ); // 'test description'
 ```
 The `Feature::description` function returns the description string of a
 `feature_name`. If none is provided, an empty string is returned. Please refer to
-the [feature document]](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to learn more about the `$feature_array` and how to construct
+the [feature document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to learn more about the `$feature_array` and how to construct
 it.
