@@ -29,7 +29,7 @@ $config_array = [
 $feature = new Feature( $config_array );
 ```
 The Feature Class requires the `$config_array` to initiate. Please refer to the
-config document to learn more about the `$config_array` and how to construct it.
+[config document](https://github.com/PabloJoan/feature/wiki/Config-API) to learn more about the `$config_array` and how to construct it.
 
 
 
@@ -96,7 +96,7 @@ The `Feature::changeFeature` function allows you to replace one existing feature
 configuration from your `$config_array['features']` array, using the
 `$feature'_array`, at runtime without having to reconstruct the Feature Class. If
 the `feature_name` given is a feature name that is not registered, an exception
-will be thrown. Please refer to the feature document to learn more about the
+will be thrown. Please refer to the [feature document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to learn more about the
 `$feature_array` and how to construct it.
 
 
@@ -151,7 +151,7 @@ The `Feature::addFeature` function allows you to add one new feature configurati
 from that did not exist in your `$config_array['features']` array, using the
 $feature_array, at runtime without having to reconstruct the Feature Class. If
 the `feature_name` given is a feature name that already exists as a registered
-feature, an exception will be thrown. Please refer to the feature document to
+feature, an exception will be thrown. Please refer to the [feature document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to
 learn more about the `$feature_array` and how to construct it.
 
 
@@ -175,28 +175,13 @@ having to reconstruct the Feature Class.
 ```php
 $user_array = [
     'uaid' => 'the UAID of the user. Could be a cookie, session_id, etc.',
-    // See the $user_array['uaid'] section for documentation.
-
     'id' => 'the ID of a user registered in a database. Could be user_name.',
-    // See the $user_array['id'] section for documentation.
-
     'group' => 'a group the user is a part of.',
-    // See the $user_array['group'] section for documentation.
-
     'zipcode' => 'the zipcode the user is from, or the zipcode of the request.',
-    // See the $user_array['zipcode'] section for documentation.
-
     'region' => 'the region the user is from, or the region of the request.',
-    // See the $user_array['region'] section for documentation.
-
     'country' => 'the country the user is from, or the country of the request.'
-    // See the $user_array['country'] section for documentation.
-
     'is-admin' => false, // boolean value answering "is this an admin user?"
-    // See the $user_array['is-admin'] section for documentation.
-
     'internal-ip' => false // boolean value answering "is the request internal?"
-    // See the $user_array['internal-ip'] section for documentation.
 ];
 
 $feature = new Feature( $config_array );
@@ -204,7 +189,7 @@ $feature->changeUser( $user_array );
 ```
 The `Feature::changeUser` function allows you to replace the `$config_array['user']`
 array, used to calculate variants, at runtime without having to reconstruct the
-Feature Class. Please refer to the user document to learn more about the
+Feature Class. Please refer to the [user document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayuser) to learn more about the
 `$user_array` and how to construct it.
 
 
@@ -221,7 +206,7 @@ $feature->changeUrl( $url_string );
 ```
 The `Feature::changeUrl` function allows you to replace the `$config_array['url']`
 string, used to calculate variants, at runtime without having to reconstruct the
-Feature Class. Please refer to the Url document to learn more about the
+Feature Class. Please refer to the [Url document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayurl) to learn more about the
 `$url_string` and how to construct it.
 
 
@@ -238,8 +223,8 @@ $feature->changeSource( $source_string );
 ```
 The `Feature::changeSource` function allows you to replace the
 `$config_array['source']` string, used to calculate variants, at runtime without
-having to reconstruct the Feature Class. Please refer to the Url document to
-learn more about the `$url_string` and how to construct it.
+having to reconstruct the Feature Class. Please refer to the [Source document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arraysource) to
+learn more about the `$source_string` and how to construct it.
 
 
 
@@ -260,7 +245,7 @@ echo $feature->isEnabled( 'bar' ); // false
 ```
 The `Feature::isEnabled` function checks weather a feature_name is enabled after
 percentage calculation or by its `$feature_array` configuration. Please refer to
-the feature document to learn more about the `$feature_array` and how to construct
+the [feature document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to learn more about the `$feature_array` and how to construct
 it.
 
 
@@ -301,7 +286,7 @@ echo $feature->isEnabledFor( 'bar', $user_array ); // false
 ```
 The `Feature::isEnabledFor` function checks weather a `feature_name` is enabled to
 a different `$user_array` that is not the one registered with
-`$config_array['user']`. Please refer to the user document to learn more about the
+`$config_array['user']`. Please refer to the [user document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayuser) to learn more about the
 `$user_array` and how to construct it.
 
 
@@ -317,7 +302,7 @@ echo $feature->isEnabledBucketingBy( 'feature_name', $bucketing_id ); // boolean
 ```
 The `Feature::isEnabledBucketingBy` function checks weather a `feature_name` is
 enabled using a custom `$bucketing_id` string instead of the bucketing id the
-library uses for you. Please refer to the bucketing document to learn more about
+library uses for you. Please refer to the [bucketing document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeaturesfeature_namebucketing) to learn more about
 the `$bucketing_id` string.
 
 
@@ -342,7 +327,7 @@ echo $feature->variant( 'test' ); // ''
 The `Feature::variant` function returns the enabled variant string of a given
 `feature_name` after percentage calculation or by its `$feature_array`
 configuration. If none are enabled, an empty string is returned. Please refer to
-the feature document to learn more about the `$feature_array` and how to construct
+the [feature document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to learn more about the `$feature_array` and how to construct
 it.
 
 
@@ -384,7 +369,7 @@ echo $feature->variantFor( 'bar', $user_array ); // 'on'
 The `Feature::variantFor` function returns the enabled variant string of a given
 `feature_name` to a different `$user_array` that is not the one registered with
 `$config_array['user']`. If none are enabled, an empty string is returned. Please
-refer to the user document to learn more about the `$user_array` and how to
+refer to the [user document]](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayuser) to learn more about the `$user_array` and how to
 construct it.
 
 
@@ -401,7 +386,7 @@ echo $feature->variantBucketingBy( 'feature_name', $bucketing_id ); // 'variant'
 The `Feature::variantBucketingBy` function returns the enabled variant string of a
 given `feature_name` using a custom `$bucketing_id` string instead of the bucketing
 id the library uses for you. If none are enabled, an empty string is returned.
-Please refer to the bucketing document to learn more about the `$bucketing_id`
+Please refer to the [bucketing document]](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeaturesfeature_namebucketing) to learn more about the `$bucketing_id`
 string.
 
 
@@ -425,5 +410,5 @@ echo $feature->description( 'test' ); // 'test description'
 ```
 The `Feature::description` function returns the description string of a
 `feature_name`. If none is provided, an empty string is returned. Please refer to
-the feature document to learn more about the `$feature_array` and how to construct
+the [feature document]](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to learn more about the `$feature_array` and how to construct
 it.
