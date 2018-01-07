@@ -381,16 +381,18 @@ $feature->isEnabled('feature2'); // false
 ***
 The `$config_array['user']` is a user array that is used to calculate variants.
 ```php
-$user_array = [
-    'uaid' => 'the UAID of the user. Could be a cookie, session_id, etc.',
-    'id' => 'the ID of a user registered in a database. Could be user_name.',
-    'group' => 'a group the user is a part of.',
-    'zipcode' => 'the zipcode the user is from, or the zipcode of the request.',
-    'region' => 'the region the user is from, or the region of the request.',
-    'country' => 'the country the user is from, or the country of the request.'
-    'is-admin' => false, // boolean value answering "is this an admin user?"
-    'internal-ip' => false // boolean value answering "is the request internal?"
-];
+$feature = new Feature([
+    'user' => [
+        'uaid' => 'the UAID of the user. Could be a cookie, session_id, etc.',
+        'id' => 'the ID of a user registered in a database. Could be user_name.',
+        'group' => 'a group the user is a part of.',
+        'zipcode' => 'the zipcode the user is from, or the zipcode of the request.',
+        'region' => 'the region the user is from, or the region of the request.',
+        'country' => 'the country the user is from, or the country of the request.'
+        'is-admin' => false, // boolean value answering "is this an admin user?"
+        'internal-ip' => false // boolean value answering "is the request internal?"
+    ]
+]);
 ```
 
 ***
