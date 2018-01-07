@@ -282,7 +282,7 @@ $feature->variant('feature2'); // 'variant1'
 ***
 ## $config_array['features']['feature_name']['bucketing']
 ***
-The `$feature_array['bucketing']` specifies how users are bucketed when a feature is enabled for only a percentage of users. The default value, `'random'`, causes each request to be bucketed independently meaning that the same user will be in different buckets on different requests. This is typically used for features that should have no user-visible effects but where we want to ramp up something like the switch from master to shards or a new version of jquery.
+The `$feature_array['bucketing']` is a string that specifies how users are bucketed when a feature is enabled for only a percentage of users. The default value, `'random'`, causes each request to be bucketed independently meaning that the same user will be in different buckets on different requests. This is typically used for features that should have no user-visible effects but where we want to ramp up something like the switch from master to shards or a new version of jquery.
 
 The bucketing value `'user'`, causes bucketing to be based on the signed-in user id.
 
@@ -301,4 +301,150 @@ $feature = new Feature([
         ]
     ]
 ]);
+```
+***
+## $config_array['features']['feature_name']['exclude_from']
+***
+The `$feature_array['exclude_from']` is an associative array with 3 properties, `'zips'`, `'regions'`, `'countries'`. Each of them being an array of strings that would turn off a feature to the specified user that has either the following zip-code, region or country.
+```php
+$feature = new Feature([
+    'features' => [
+        'feature1' => [
+            'enabled' => 100,
+            'excluded_from' => ['zips' => ['10001']]
+        ],
+        'feature2' => [
+            'enabled' => 100,
+            'excluded_from' => ['regions' => ['new york']]
+        ],
+        'feature3' => [
+            'enabled' => 100,
+            'excluded_from' => ['zips' => ['us']]
+        ]
+    ],
+    'user' => [
+        'zipcode' => '10001',
+        'region' => 'new york',
+        'country' => 'us',
+    ]
+]);
+
+$feature->isEnabled('feature1'); // false
+$feature->isEnabled('feature2'); // false
+$feature->isEnabled('feature3'); // false
+```
+***
+## $config_array['features']['feature_name']['start']
+***
+The `$feature_array['start']` is a supported date or time formatted string according to php.net. [http://php.net/manual/en/datetime.formats.php](http://php.net/manual/en/datetime.formats.php). The `$feature_array['start']` value defines when the feature starts to become enabled.
+```php
+$feature = new Feature([
+    'features' => [
+        'feature1' => [
+            'enabled' => 100,
+            'start' => 'tomorrow'
+        ],
+        'feature2' => [
+            'enabled' => 100,
+            'start' => 'today'
+        ]
+    ]
+]);
+
+$feature->isEnabled('feature1'); // false
+$feature->isEnabled('feature2'); // true
+```
+***
+## $config_array['features']['feature_name']['end']
+***
+The `$feature_array['end']` is a supported date or time formatted string according to php.net. [http://php.net/manual/en/datetime.formats.php](http://php.net/manual/en/datetime.formats.php). The `$feature_array['end']` value defines when the feature expires and is no longer enabled.
+```php
+$feature = new Feature([
+    'features' => [
+        'feature1' => [
+            'enabled' => 100,
+            'end' => 'tomorrow'
+        ],
+        'feature2' => [
+            'enabled' => 100,
+            'end' => 'today'
+        ]
+    ]
+]);
+
+$feature->isEnabled('feature1'); // true
+$feature->isEnabled('feature2'); // false
+```
+
+***
+# $config_array['user']
+***
+The `$config_array['user']` is a user array that is used to calculate variants.
+```php
+$user_array = [
+    'uaid' => 'the UAID of the user. Could be a cookie, session_id, etc.',
+    'id' => 'the ID of a user registered in a database. Could be user_name.',
+    'group' => 'a group the user is a part of.',
+    'zipcode' => 'the zipcode the user is from, or the zipcode of the request.',
+    'region' => 'the region the user is from, or the region of the request.',
+    'country' => 'the country the user is from, or the country of the request.'
+    'is-admin' => false, // boolean value answering "is this an admin user?"
+    'internal-ip' => false // boolean value answering "is the request internal?"
+];
+```
+
+***
+# $config_array['url']
+***
+The `$config_array['url']` is a valid URL string according to [http://www.faqs.org/rfcs/rfc2396](http://www.faqs.org/rfcs/rfc2396). This url is used to calculate variants for features that have `'public_url_override'` set to `true`. The value of the `features` param is a comma-delimited list of features where each feature is either simply the name of the feature, indicating the feature should be enabled with variant `'on'` or the name of a feature, a colon, and the variant name. E.g. a request with `features=foo,bar:x,baz:off` would turn on feature `foo`, turn on feature `bar` with variant `x`, and turn off feature `baz`.
+```php
+$feature = new Feature([
+    'features' => [
+        'feature1' => [
+            'enabled' => 0,
+            'public_url_override' => true
+        ],
+        'feature2' => [
+            'enabled' => [
+                'variant1' => 0,
+                'variant2' => 100
+            ],
+            'public_url_override' => true
+        ]
+    ],
+    'url' => 'http://www.testurl.com/?feature=feature1:on,feature2:variant1'
+]);
+$feature->variant('feature1'); // 'on'
+$feature->variant('feature2'); // 'variant1'
+```
+
+***
+# $config_array['source']
+***
+The `$config_array['source']` is any string that categorizes the source of origin or entry. This is the source value that is used to calculate variants for features that have the `'sources'` array configured.
+```php
+$feature = new Feature([
+    'features' => [
+        'feature1' => [
+            'sources' => [
+                'on' => 'source_1',
+                'off' => ['source_2', 'source_3']
+            ]
+        ],
+        'feature2' => [
+            'enabled' => [
+                'variant1' => 0,
+                'variant2' => 0,
+                'variant3' => 100,
+            ],
+            'sources' => [
+                'variant1' => 'source_1',
+                'variant2' => ['source_2', 'source_3']
+            ]
+        ]
+    ],
+    'source' => 'source_2'
+]);
+$feature->variant('feature1'); // ''
+$feature->variant('feature2'); // 'variant2'
 ```
