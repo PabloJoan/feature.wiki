@@ -102,7 +102,7 @@ be created. Please refer to the [feature document](https://github.com/PabloJoan/
 
 
 
-## Feature::removeFeature ( string ) : void
+## Feature::removeFeature ( string ) : Feature
 
 ***
 ```php
@@ -115,7 +115,7 @@ having to reconstruct the Feature Class.
 
 
 
-## Feature::changeUser ( array ) : void
+## Feature::changeUser ( array ) : Feature
 
 ***
 ```php
@@ -140,7 +140,7 @@ Feature Class. Please refer to the [user document](https://github.com/PabloJoan/
 
 
 
-## Feature::changeUrl ( string ) : void
+## Feature::changeUrl ( string ) : Feature
 
 ***
 ```php
@@ -157,7 +157,7 @@ Feature Class. Please refer to the [Url document](https://github.com/PabloJoan/f
 
 
 
-## Feature::changeSource ( string ) : void
+## Feature::changeSource ( string ) : Feature
 
 ***
 ```php
