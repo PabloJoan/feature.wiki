@@ -6,7 +6,7 @@ public functions and state their purpose.
 
 
 ## How to create a Feature Class Instance?
-Feature::__construct ( array ) : void
+Feature::__construct ( array ) : Feature
 
 ***
 ```php
@@ -33,7 +33,7 @@ The Feature Class requires the `$config_array` to initiate. Please refer to the
 
 
 
-## Feature::changeFeatures ( array ) : void
+## Feature::changeFeatures ( array ) : Feature
 
 ***
 ```php
@@ -46,7 +46,7 @@ Class.
 
 
 
-## Feature::changeFeature ( string , array ) : void
+## Feature::setFeature ( string , array ) : Feature
 
 ***
 ```php
@@ -73,7 +73,7 @@ $feature_array = [
     'internal' => 'the variant for an internal request',
     // See the $feature_array['internal'] section for documentation.
 
-    'public_url_override' => false, // boolean value enabling overide from URL.
+    'public_url_override' => false, // boolean value enabling override from URL.
     // See the $feature_array['public_url_override'] section for documentation.
 
     'exclude_from' => [ /* the $feature_array['exclude_from'] array */ ],
@@ -90,69 +90,15 @@ $feature_array = [
 ];
 
 $feature = new Feature( $config_array );
-$feature->changeFeature( 'feature_name', $feature_array );
+$feature->setFeature( 'feature_name', $feature_array );
 ```
-The `Feature::changeFeature` function allows you to replace one existing feature
+The `Feature::setFeature` function allows you to replace one existing feature
 configuration from your `$config_array['features']` array, using the
 `$feature'_array`, at runtime without having to reconstruct the Feature Class. If
-the `feature_name` given is a feature name that is not registered, an exception
-will be thrown. Please refer to the [feature document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to learn more about the
+the `feature_name` given is a feature name that is not registered, a new Feature will
+be created. Please refer to the [feature document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to learn more about the
 `$feature_array` and how to construct it.
 
-
-
-## Feature::addFeature ( string , array ) : void
-
-***
-```php
-$feature_array = [
-    'description' => 'string describing the feature',
-    // See the $feature_array['description'] section for documentation.
-
-    'enabled' => 0,
-    // the $feature_array['enabled'] array or an integer between 0 and 100.
-    // See the $feature_array['enabled'] section for documentation.
-
-    'users' => [ /* the $feature_array['users'] array */ ],
-    // See the $feature_array['users'] section for documentation.
-
-    'groups' => [ /* the $feature_array['groups'] array */ ],
-    // See the $feature_array['groups'] section for documentation.
-
-    'sources' => [ /* the $feature_array['sources'] array */ ],
-    // See the $feature_array['sources'] section for documentation.
-
-    'admin' => 'the variant for an admin user',
-    // See the $feature_array['admin'] section for documentation.
-
-    'internal' => 'the variant for an internal request',
-    // See the $feature_array['internal'] section for documentation.
-
-    'public_url_override' => false, // boolean value enabling overide from URL.
-    // See the $feature_array['public_url_override'] section for documentation.
-
-    'exclude_from' => [ /* the $feature_array['exclude_from'] array */ ],
-    // See the $feature_array['exclude_from'] section for documentation.
-
-    'start' => 'a supported date or time formatted string according to php.net',
-    // See the $feature_array['start'] section for documentation.
-
-    'end' => 'a supported date or time formatted string according to php.net',
-    // See the $feature_array['end'] section for documentation.
-
-    'bucketing' => 'either "random" (default), "uaid", or "user" is supported.'
-    // See the $feature_array['bucketing'] section for documentation.
-];
-
-$feature = new Feature( $config_array );
-$feature->addFeature( 'feature_name', $feature_array );
-```
-The `Feature::addFeature` function allows you to add one new feature configuration
-from that did not exist in your `$config_array['features']` array, using the
-$feature_array, at runtime without having to reconstruct the Feature Class. If
-the `feature_name` given is a feature name that already exists as a registered
-feature, an exception will be thrown. Please refer to the [feature document](https://github.com/PabloJoan/feature/wiki/Config-API#config_arrayfeatures) to
-learn more about the `$feature_array` and how to construct it.
 
 
 
