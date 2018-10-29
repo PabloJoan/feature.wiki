@@ -256,22 +256,22 @@ $feature->variant('feature1'); // 'on'
 $feature->variant('feature2'); // 'variant1'
 ```
 ***
-## $config_array['features']['feature_name']['public_url_override']
+## $config_array['features']['feature_name']['url_override']
 ***
-The `$feature_array['public_url_override']` is a boolean value that allows all requests, to turn on a feature and choose a variant via the `features` query param. If `'public_url_override'` is true and the request contains a `features` query param that specifies a variant for the feature in question, that variant is used. The value of the `features` param is a comma-delimited list of features where each feature is either simply the name of the feature, indicating the feature should be enabled with variant `'on'` or the name of a feature, a colon, and the variant name. E.g. a request with `features=foo,bar:x,baz:off` would turn on feature `foo`, turn on feature `bar` with variant `x`, and turn off feature `baz`.
+The `$feature_array['url_override']` is a boolean value that allows all requests, to turn on a feature and choose a variant via the `features` query param. If `'url_override'` is true and the request contains a `features` query param that specifies a variant for the feature in question, that variant is used. The value of the `features` param is a comma-delimited list of features where each feature is either simply the name of the feature, indicating the feature should be enabled with variant `'on'` or the name of a feature, a colon, and the variant name. E.g. a request with `features=foo,bar:x,baz:off` would turn on feature `foo`, turn on feature `bar` with variant `x`, and turn off feature `baz`.
 ```php
 $feature = new Feature([
     'features' => [
         'feature1' => [
             'enabled' => 0,
-            'public_url_override' => true
+            'url_override' => true
         ],
         'feature2' => [
             'enabled' => [
                 'variant1' => 0,
                 'variant2' => 100
             ],
-            'public_url_override' => true
+            'url_override' => true
         ]
     ],
     'url' => 'http://www.testurl.com/?feature=feature1:on,feature2:variant1'
@@ -398,20 +398,20 @@ $feature = new Feature([
 ***
 # $config_array['url']
 ***
-The `$config_array['url']` is a valid URL string according to [http://www.faqs.org/rfcs/rfc2396](http://www.faqs.org/rfcs/rfc2396). This url is used to calculate variants for features that have `'public_url_override'` set to `true`. The value of the `features` param is a comma-delimited list of features where each feature is either simply the name of the feature, indicating the feature should be enabled with variant `'on'` or the name of a feature, a colon, and the variant name. E.g. a request with `features=foo,bar:x,baz:off` would turn on feature `foo`, turn on feature `bar` with variant `x`, and turn off feature `baz`.
+The `$config_array['url']` is a valid URL string according to [http://www.faqs.org/rfcs/rfc2396](http://www.faqs.org/rfcs/rfc2396). This url is used to calculate variants for features that have `'url_override'` set to `true`. The value of the `features` param is a comma-delimited list of features where each feature is either simply the name of the feature, indicating the feature should be enabled with variant `'on'` or the name of a feature, a colon, and the variant name. E.g. a request with `features=foo,bar:x,baz:off` would turn on feature `foo`, turn on feature `bar` with variant `x`, and turn off feature `baz`.
 ```php
 $feature = new Feature([
     'features' => [
         'feature1' => [
             'enabled' => 0,
-            'public_url_override' => true
+            'url_override' => true
         ],
         'feature2' => [
             'enabled' => [
                 'variant1' => 0,
                 'variant2' => 100
             ],
-            'public_url_override' => true
+            'url_override' => true
         ]
     ],
     'url' => 'http://www.testurl.com/?feature=feature1:on,feature2:variant1'
