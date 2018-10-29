@@ -319,7 +319,7 @@ $feature = new Feature([
         ],
         'feature3' => [
             'enabled' => 100,
-            'excluded_from' => ['zips' => ['us']]
+            'excluded_from' => ['zips' => ['countries']]
         ]
     ],
     'user' => [
